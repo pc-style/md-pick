@@ -1,0 +1,12 @@
+# Local/editor
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# pi local cache
+.pi/
+
+# Extension build/output artifacts
+*.zip
+*.crx

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>md-pick — Settings</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">md-pick</p>
+      <h1>Pick any element. Get clean Markdown.</h1>
+      <p class="lede">
+        A quiet DOM picker for pages. Hover to preview, click to copy, hold
+        <kbd>Shift</kbd> to build a multi-block selection. Runs entirely on-device.
+      </p>
+    </header>
+
+    <section class="grid">
+      <article class="card card--wide">
+        <h2>Activation</h2>
+        <p class="muted">Two ways to start the picker. Both stay live at the same time.</p>
+
+        <div class="row">
+          <div class="row__label">
+            <span class="label">Keyboard shortcut</span>
+            <span class="hint">Rebindable at <code>chrome://extensions/shortcuts</code></span>
+          </div>
+          <div class="row__value keys">
+            <kbd>Alt</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>M</kbd>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="row__label">
+            <span class="label">Double-tap chord</span>
+            <span class="hint">Tap the modifier twice quickly to open the picker.</span>
+          </div>
+          <div class="row__value stack">
+            <label class="switch">
+              <input type="checkbox" id="doubleTapEnabled" />
+              <span class="switch__track"></span>
+              <span class="switch__label">Enable double-tap</span>
+            </label>
+            <label class="field">
+              <span class="field__label">Key</span>
+              <select id="doubleTapKey">
+                <option value="Alt">Alt / Option</option>
+                <option value="Shift">Shift</option>
+                <option value="Control">Control</option>
+                <option value="Meta">Command / Meta</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label">Window (ms)</span>
+              <input type="number" id="doubleTapWindowMs" min="120" max="800" step="20" />
+            </label>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Output</h2>
+        <label class="switch">
+          <input type="checkbox" id="includeImages" />
+          <span class="switch__track"></span>
+          <span class="switch__label">Include images</span>
+        </label>
+        <label class="switch">
+          <input type="checkbox" id="includeLinks" />
+          <span class="switch__track"></span>
+          <span class="switch__label">Include links</span>
+        </label>
+        <label class="switch">
+          <input type="checkbox" id="addFrontMatter" />
+          <span class="switch__track"></span>
+          <span class="switch__label">Add YAML front-matter (title, URL, date)</span>
+        </label>
+        <label class="switch">
+          <input type="checkbox" id="copyAsHtmlToo" />
+          <span class="switch__track"></span>
+          <span class="switch__label">Also copy as HTML (dual clipboard)</span>
+        </label>
+        <label class="field">
+          <span class="field__label">Wrap width (0 = off)</span>
+          <input type="number" id="wrapWidth" min="0" max="200" step="10" />
+        </label>
+        <label class="field">
+          <span class="field__label">Multi-block separator</span>
+          <input type="text" id="multiSelectSeparator" placeholder="\n\n---\n\n" />
+        </label>
+      </article>
+
+      <article class="card">
+        <h2>Interface</h2>
+        <label class="field">
+          <span class="field__label">Toast duration (ms)</span>
+          <input type="number" id="toastDurationMs" min="600" max="6000" step="100" />
+        </label>
+        <div class="tips">
+          <p class="tips__title">While picking</p>
+          <ul class="tips__list">
+            <li><kbd>Click</kbd><span>copy the hovered block</span></li>
+            <li><kbd>Shift</kbd>+<kbd>Click</kbd><span>add to multi-selection</span></li>
+            <li><kbd>Enter</kbd><span>copy current selection</span></li>
+            <li><kbd>Backspace</kbd><span>undo last pick</span></li>
+            <li><kbd>Alt</kbd> hold<span>pick exact element (no auto-expand)</span></li>
+            <li><kbd>Esc</kbd><span>cancel &amp; clean up</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card card--wide preview">
+        <h2>What gets converted</h2>
+        <div class="chips">
+          <span class="chip chip--green">Headings</span>
+          <span class="chip chip--green">Paragraphs</span>
+          <span class="chip chip--green">Lists (nested)</span>
+          <span class="chip chip--green">Tables (aligned)</span>
+          <span class="chip chip--green">Code blocks</span>
+          <span class="chip chip--green">Blockquotes</span>
+          <span class="chip chip--green">Links &amp; images</span>
+          <span class="chip chip--green">Definition lists</span>
+          <span class="chip chip--green">Details / summary</span>
+          <span class="chip chip--yellow">Scripts, iframes, SVG — skipped</span>
+        </div>
+      </article>
+    </section>
+
+    <footer class="foot">
+      <p class="status" id="status">Saved automatically.</p>
+      <p class="muted small">Settings sync across your signed-in Chrome profile.</p>
+    </footer>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

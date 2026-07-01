@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "md-pick",
+  "version": "0.1.0",
+  "description": "Pick any element on a page and copy it as clean Markdown. Multi-select, tables, code blocks, double-tap chord.",
+  "permissions": ["storage", "scripting", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "md-pick — start picker (Alt+Shift+M)"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "toggle-picker": {
+      "suggested_key": {
+        "default": "Alt+Shift+M",
+        "mac": "Alt+Shift+M"
+      },
+      "description": "Toggle md-pick picker"
+    }
+  }
+}

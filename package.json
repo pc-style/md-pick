@@ -1,0 +1,14 @@
+{
+  "name": "md-pick",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "typecheck": "node --check background.js && node --check content.js && node --check options/options.js",
+    "build": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

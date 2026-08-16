@@ -34,8 +34,8 @@ chrome.runtime.onStartup.addListener(async () => {
 async function togglePickerInActiveTab() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab?.id) return;
-  // Content script is auto-injected; but on tabs that existed before install
-  // it may not be present. Try messaging first, then fall back to executeScript.
+  // activeTab grants access only after the user invokes the action or shortcut.
+  // Reuse an existing injection when possible, otherwise inject on demand.
   try {
     await chrome.tabs.sendMessage(tab.id, { type: "MDPICK_TOGGLE" });
   } catch {

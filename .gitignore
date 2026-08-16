@@ -10,3 +10,4 @@
 # Extension build/output artifacts
 *.zip
 *.crx
+dist/
